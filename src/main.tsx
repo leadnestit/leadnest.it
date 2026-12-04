@@ -80,7 +80,7 @@ function App() {
       <section className="hero" id="home">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">DIGITAL STUDIO · DHAKA, BANGLADESH</p>
+            <p className="eyebrow">DIGITAL STUDIO</p>
             <h1>Build smarter.<br />Automate faster.<br /><em>Grow beyond borders.</em></h1>
             <p className="intro">LeadNest IT builds websites, designs brands and automates everyday work for growing businesses.</p>
             <div className="actions">
@@ -116,7 +116,6 @@ function App() {
       <section className="shell about-section" id="about" aria-labelledby="about-title">
         <div className="about-panel">
           <div>
-            <p className="eyebrow">NIKETAN, DHAKA</p>
             <h2 id="about-title">About LeadNest IT</h2>
             <p>We’re a digital studio in Niketan, Gulshan. Our first conversation starts with your customers: who do you want to reach, and what should they be able to do?</p>
             <a className="button secondary" href="#work">View Our Work</a>
