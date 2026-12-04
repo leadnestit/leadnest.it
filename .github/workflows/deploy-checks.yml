@@ -1,0 +1,38 @@
+name: Deploy checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-and-seo:
+    name: Build and SEO checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check production SEO files
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+
+          const read = name => readFileSync('dist/' + name, 'utf8');
+          const home = 'https://leadnest.it/';
+          const html = read('index.html');
+          const robots = read('robots.txt');
+          const sitemap = read('sitemap.xml');
+
+          assert.match(html, /<title>[^<]+<\/title>/i, 'Missing title');
+          assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/i, 'Missing meta description');
+          assert.ok(html.includes('rel="canonical" href="' + home + '"'), 'Incorrect canonical');
+          assert.doesNotMatch(html, /<meta\b[^>]*\bnoindex\b/i, 'Homepage contains noindex');
+          assert.doesNotMatch(robots, /^\s*Disallow:\s*\/\s*$/im, 'robots.txt blocks the whole site');
+          assert.ok(robots.includes('Sitemap: ' + home + 'sitemap.xml'), 'Missing sitemap directive');
+          assert.ok(sitemap.includes('<loc>' + home + '</loc>'), 'Homepage missing from sitemap');
+          JS
